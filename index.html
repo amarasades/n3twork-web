@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>N3twork</title>
+  <meta name="theme-color" content="#f4f3f1">
+  <meta name="description" content="Connect a N3twork laptop, manage board revisions and open your local notes and boards.">
+  <link rel="icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="offline.js"></script>
+  <script defer src="files.js"></script>
+  <script defer src="network.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="./"><img src="icon.svg" width="38" height="38" alt="">N3twork</a>
+      <nav aria-label="Apps">
+        <a href="https://amarasades.github.io/tabl3/"><img src="board.svg" width="24" height="24" alt="">Open Tabl3</a>
+        <a href="https://amarasades.github.io/Not3/"><img src="note.svg" width="24" height="24" alt="">Open Not3</a>
+      </nav>
+    </header>
+    <section class="connection" aria-label="Network">
+      <div>
+        <div class="state"><i></i><span id="state">This browser</span></div>
+        <h1 id="heading">Local only</h1>
+        <p id="hostSummary">Work on this device or connect a laptop to sync your Tabl3 boards.</p>
+        <div class="actions">
+          <button id="netOpen" class="primary">Connect laptop</button>
+          <button id="sync" hidden>Sync now</button>
+        </div>
+      </div>
+      <svg class="map" viewBox="0 0 260 168" aria-hidden="true" fill="none" stroke="currentColor">
+        <circle cx="130" cy="84" r="80" opacity=".08"/><circle cx="130" cy="84" r="57" opacity=".12"/>
+        <path d="M66 108 191 60" stroke-dasharray="4 5" opacity=".6" stroke-width="1.8"/>
+        <circle cx="64" cy="109" r="38" fill="var(--bg)" stroke="var(--hair)"/>
+        <circle cx="194" cy="59" r="45" fill="var(--bg)" stroke="var(--hair)"/>
+        <g stroke-width="3" stroke-linecap="round">
+          <rect x="52" y="88" width="24" height="42" rx="6"/><path d="M61 124h6"/>
+          <rect x="171" y="42" width="46" height="29" rx="4"/><path d="M164 77h60"/>
+        </g>
+        <circle class="signal" cx="130" cy="84" r="6" stroke="var(--surface)" stroke-width="3"/>
+      </svg>
+    </section>
+    <section id="admin" class="library" hidden aria-label="Device administration">
+      <div class="row heading"><h2>Devices</h2><button id="manageDevices">Manage</button></div>
+      <p>Admin access · Manage viewers and editors or pause board access for all devices.</p>
+      <div id="devicePanel" hidden>
+        <ul id="deviceList"></ul>
+        <label>New invitation
+          <select id="grant"><option value="viewer">Viewer</option><option value="editor">Editor</option></select>
+        </label>
+        <button id="createInvite">Create invitation</button>
+        <div id="inviteBox" hidden>
+          <p>Share privately. This invitation expires in five minutes or on first use.</p>
+          <input id="generatedCode" readonly aria-label="One-time invitation">
+          <button id="cancelInvite">Cancel invitation</button>
+        </div>
+        <button id="togglePause">Pause board access</button>
+        <p id="adminStatus" role="status"></p>
+      </div>
+    </section>
+    <section class="library" aria-label="Files">
+      <div class="row heading"><h2>Files</h2><button id="import">Import file</button></div>
+      <input id="pick" type="file" hidden>
+      <div class="switch" aria-label="Location" role="group">
+        <button id="local" aria-pressed="true">This browser</button>
+        <button id="remote" aria-pressed="false">Laptop</button>
+      </div>
+      <div class="row filters">
+        <input id="search" type="search" aria-label="Search files" placeholder="Search files">
+        <select id="kind" aria-label="File type"><option value="">All files</option><option value="note">Notes</option><option value="board">Boards</option></select>
+        <button id="reload" hidden>Refresh</button>
+      </div>
+      <p id="counts"></p>
+      <p id="notice" role="status" hidden></p>
+      <ul id="files"></ul>
+      <p id="empty" hidden></p>
+    </section>
+    <section class="help" aria-label="Help">
+      <details>
+        <summary>Connect your laptop</summary>
+        <p>On your laptop, start N3twork sharing on trusted Wi-Fi and allow the GitHub Pages origin only if you trust the other projects on that host. Verify the laptop certificate and create an invitation. On your phone, join the same network and choose <b>Connect laptop</b>.</p>
+        <p>Viewers download boards. Editors also sync. Admins can invite, change or revoke viewers and editors and pause or resume board access. The server owner assigns admins. Shared folders will need the future file service.</p>
+      </details>
+      <details>
+        <summary>Send a note to a board</summary>
+        <p>In Not3, open a note and tap <b>Share → Send to tabl3</b>. Choose a board or create one, then tap <b>Add note</b>. The card is a copy. Editing it leaves the original alone.</p>
+        <p>To share with someone else, tap <b>Save .not3</b> and send the file from Files. They can open it in Not3 or use <b>Boards → Add .not3 notes</b> in Tabl3.</p>
+      </details>
+      <details>
+        <summary>Where is my work saved?</summary>
+        <p>Your notes and boards live in this browser by default. Keep copies in Files before clearing website data or switching devices. A Home Screen app can have separate storage from Safari.</p>
+        <p>Tabl3 can sync boards with your own laptop. Use <b>Boards → Connect N3twork</b> with a trusted invitation. Editor and admin pairing shares all browser boards. Standalone notes stay in Not3.</p>
+      </details>
+    
+    </section>
+    <footer><span>Free and open source</span><a href="https://github.com/amarasades/n3twork-web">GitHub ↗</a></footer>
+  </main>
+  <dialog id="network" aria-labelledby="netTitle">
+    <h2 id="netTitle">Laptop connection</h2>
+    <p id="netHost"></p><p id="netStatus" role="status"></p>
+    <div id="netSetup">
+      <p>Pair with your trusted server. Viewers download boards. Editors and admins sync all browser boards. Standalone notes stay local.</p>
+      <label>Device name<input id="netName" maxlength="60" placeholder="My iPhone"></label>
+      <label>Invitation<input id="netCode" type="password" autocomplete="off" spellcheck="false" placeholder="Paste an invitation"></label>
+      <button id="netPair" class="primary">Pair and sync</button>
+    </div>
+    <button id="netNow" class="primary" hidden>Sync now</button>
+    <button id="netStop" hidden>Disconnect</button>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+</body>
+</html>

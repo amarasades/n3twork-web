@@ -1,0 +1,98 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.45 var(--font); -webkit-font-smoothing: antialiased;
+  --signal: #96958e;
+}
+body.connected { --signal: #279a63 }
+main { width: min(940px,100%); margin: auto; padding: max(32px, env(safe-area-inset-top)) 28px max(24px,env(safe-area-inset-bottom)) }
+header, footer, nav, nav a, .brand, .row, .actions, .state, .switch, summary, li { display: flex; align-items: center }
+header, footer, summary, .heading { justify-content: space-between }
+header { margin-bottom: 32px }
+.brand { font-size: 30px; letter-spacing: -.06em; font-weight: 650; gap: 12px }
+nav, .actions, .row { gap: 10px }
+a { color: inherit; text-decoration: none }
+button, nav a, input, select {
+  font: inherit; color: inherit; border: 0; border-radius: 13px;
+  min-height: 44px; padding: 10px 15px; background: var(--well);
+}
+button, nav a { font-size: 14px; font-weight: 550; cursor: pointer }
+nav a { gap: 9px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--hair) }
+button:hover, nav a:hover { background: var(--well-hover) }
+.primary, .primary:hover { color: var(--on-primary); background: var(--primary) }
+button:disabled { opacity: .5 }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+h1,h2,p { margin: 0 }
+h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.1; font-weight: 640; letter-spacing: -.055em; margin: 9px 0 }
+h2 { font-size: 26px; letter-spacing: -.045em; font-weight: 620 }
+p, footer, small { color: var(--ink-2); overflow-wrap: anywhere }
+p { font-size: 15px }
+.connection, .library, dialog { background: var(--surface); border-radius: 24px; box-shadow: inset 0 0 0 1px var(--hair); padding: 28px }
+.connection { display: grid; grid-template-columns: minmax(0,1fr) 32%; align-items: center; gap: 12px }
+.state { gap: 7px; color: var(--ink-2); font-weight: 530; font-size: 14px }
+.state i { height: 9px; width: 9px; border-radius: 50%; background: var(--signal) }
+.signal { fill: var(--signal) }
+.actions { margin-top: 21px; flex-wrap: wrap }
+.map { width: 100% }
+.library { margin: 18px 0 30px }
+.switch { margin: 18px 0 12px; background: var(--well); border-radius: 14px; padding: 4px }
+.switch button { flex: 1; background: transparent }
+.switch [aria-pressed=true] { background: var(--surface); box-shadow: 0 1px 5px #0001; border-radius: 11px }
+input,select { font-size: 16px; max-width: 100%; min-width: 0 }
+.filters input { flex: 1 }
+#notice, #empty { padding: 16px; border-radius: 12px; background: var(--bg); margin-top: 12px }
+#counts { font-size: 13px; margin: 16px 0 6px }
+ul { padding: 0; margin: 0; list-style: none }
+li { padding: 14px 0; gap: 10px; border-top: 1px solid var(--hair); flex-wrap: wrap }
+li:last-child { padding-bottom: 0 }
+.entry { flex: 1; display: flex; min-width: 0; align-items: center; gap: 12px; min-height: 44px }
+.entry div { min-width: 0 }
+.entry b,small { display: block }
+.entry b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 560; letter-spacing: -.02em }
+.entry small { font-size: 13px; margin-top: 2px }
+li.remote .entry { flex-basis: 100% }
+li.remote input { width: 90px; margin-left: 6px }
+li.remote label { flex: 1; font-size: 14px }
+li.remote p { width: 100%; font-size: 13px }
+.help { border-top: 1px solid var(--hair) }
+details { border-bottom: 1px solid var(--hair) }
+summary { padding: 14px 0; gap: 10px; cursor: pointer; font-weight: 550; letter-spacing: -.025em }
+summary::-webkit-details-marker { display:none }
+summary::after { content: "+"; font-size: 22px; font-weight: 400 }
+[open] summary::after { content: "−" }
+details p { max-width: 65ch; margin: 0 0 18px }
+footer { font-size: 13px; margin-top: 14px }
+footer a { padding: 13px 0; color: var(--ink) }
+dialog { width: min(410px,92vw); max-height: 90dvh; color: var(--ink); border: none; box-shadow: var(--lift) }
+dialog::backdrop { background: #10101565 }
+dialog label, dialog input, dialog button { display: block; width: 100%; margin-top: 10px }
+dialog label { font-size: 14px }
+dialog p:not(:empty) { margin: 12px 0 }
+@media (max-width: 650px) {
+  main { padding: max(22px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom)) }
+  header { gap: 17px; margin-bottom: 17px; align-items: stretch; flex-direction: column }
+  nav a { flex: 1; justify-content: center; padding-inline: 5px }
+  .connection, .library, dialog { padding: 18px; border-radius: 20px }
+  .connection { position: relative; display: block }
+  .map { position: absolute; right: 16px; top: 16px; width: 85px }
+  h1 { font-size: 29px; max-width: calc(100% - 78px) }
+  .actions { margin-top: 14px }
+  .actions button { flex: 1 }
+  .row, li, .actions { gap: 7px }
+  button, input, select { padding: 10px }
+  .entry { gap: 8px }
+  .entry img { width: 28px; height: 28px }
+  .library { margin-top: 14px }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink:#f6f6f7; --ink-2:#bfbfc4; --hair:#ffffff26; --surface:#2a2a2d; --bg:#1c1c1e; --well:#ffffff12; --well-hover:#ffffff22; --primary:#fff; --on-primary:#191919 }
+}
+
+#devicePanel { margin-top: 16px }
+#deviceList li { border-top: 1px solid var(--hair) }
+#deviceList span { flex: 1; min-width: 90px; overflow-wrap: anywhere }
+#devicePanel > button, #inviteBox { margin: 8px 0 }
+#generatedCode { display: block; width: 100%; margin: 10px 0 }
+#adminStatus { overflow-wrap: anywhere }
+#admin > p { margin-top: 10px }
